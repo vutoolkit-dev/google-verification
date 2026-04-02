@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "VU Toolkit ",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvJ6PR8CIhqoSv1WHe+B1v/yvY4cqpBlk0HMRm6ufpQu5/zwllYDQzWrXuhOb6+Yu2z0KDZfuWYsoGxMFbbSZfT2/WmJ8EAKbQWwTosu01qqRt5PkqZ7QsxlZ+delrtPMjvWJBRx9pell8aD1b+IF+A2wzoIOhBTH0NUrlD/qoCerpKyjymTVpGSBC+CjZMVT/0iAfDA7zOJ0fCMdgkbsKNFkHW06eNXNM3poMmp/FCZhFlnDvxo2I0IQ7U8AQZOhOrlYkMcm5r3zghmOXYqTx3diJ97fUp1/HAF9WLF3y5zrehVl2idvIwIpsI/ZdgA8cwboFRqxndTUUpdJSvC+xwIDAQAB",
+  "version": "5.12",
+  "description": "add exam reminders to Google Calendar.",
+   "icons": {
+      "128": "icon.png",
+      "16": "icon.png",
+      "48": "icon.png"
+   },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png"
+    }
+  },
+  "permissions": [
+    "identity",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "https://vutoolkit.app/*",
+    "https://*.vu.edu.pk/*",
+    "https://*.digiskills.pk/*"
+  ],
+  "oauth2": {
+    "client_id": "175781224131-5qjo8l9r46t9cje2kf3o7lncfgvqpm3r.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/calendar.events"
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://vutoolkit.app/quiz*",
+        "https://*.vu.edu.pk/*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}
